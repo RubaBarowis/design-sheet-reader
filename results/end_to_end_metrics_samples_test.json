@@ -6,78 +6,78 @@
   "field_accuracy": 0.9567,
   "empty_correct": "60/60",
   "wrong_readings": 13,
-  "wrong_readings_flagged_for_review": 7,
-  "total_flagged_for_review": 14,
+  "wrong_readings_flagged_for_review": 6,
+  "total_flagged_for_review": 11,
   "mistakes": [
     {
       "sheet": "sheet_004.jpg",
       "field": "Sleeve",
       "true": "45.5",
       "read": "15.5",
-      "confidence": 0.511
+      "confidence": 0.512
     },
     {
       "sheet": "sheet_005.jpg",
       "field": "Length",
       "true": "81.5",
       "read": "31.5",
-      "confidence": 0.911
+      "confidence": 0.918
     },
     {
       "sheet": "sheet_008.jpg",
       "field": "Waist",
       "true": "76",
       "read": "75",
-      "confidence": 0.9
+      "confidence": 0.913
     },
     {
       "sheet": "sheet_010.jpg",
       "field": "Hip",
       "true": "100.5",
       "read": "100.3",
-      "confidence": 0.83
+      "confidence": 0.834
     },
     {
       "sheet": "sheet_024.jpg",
       "field": "Waist",
       "true": "69.5",
       "read": "09.5",
-      "confidence": 0.525
+      "confidence": 0.52
     },
     {
       "sheet": "sheet_026.jpg",
       "field": "Bust",
       "true": "108.5",
       "read": "108.2",
-      "confidence": 0.662
+      "confidence": 0.758
     },
     {
       "sheet": "sheet_028.jpg",
       "field": "Hip",
       "true": "96",
       "read": "95",
-      "confidence": 0.762
+      "confidence": 0.779
     },
     {
       "sheet": "sheet_039.jpg",
       "field": "Hip",
       "true": "95.5",
       "read": "75.5",
-      "confidence": 0.983
+      "confidence": 0.991
     },
     {
       "sheet": "sheet_042.jpg",
       "field": "Sleeve",
       "true": "39.5",
       "read": "37.5",
-      "confidence": 0.628
+      "confidence": 0.852
     },
     {
       "sheet": "sheet_044.jpg",
       "field": "Length",
       "true": "65",
       "read": "55",
-      "confidence": 0.578
+      "confidence": 0.587
     },
     {
       "sheet": "sheet_050.jpg",
@@ -98,7 +98,7 @@
       "field": "Hip",
       "true": "92",
       "read": "72",
-      "confidence": 0.981
+      "confidence": 0.982
     }
   ]
 }

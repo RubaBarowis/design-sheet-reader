@@ -129,6 +129,7 @@ models/digit_cnn.pt      trained weights
 data/                    MNIST + PubLayNet example pages (see DATASETS.md)
 samples/, samples_test/  dev and final test sheets
 results/                 metrics, plots, before/after screenshots
+notebooks/run_in_colab.ipynb  runs the whole project in Google Colab
 ```
 
 ## Limitations and next steps
