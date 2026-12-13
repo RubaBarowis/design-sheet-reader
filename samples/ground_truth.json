@@ -1,0 +1,602 @@
+{
+  "sheet_000.jpg": {
+    "garment": "dress",
+    "measurements": {
+      "Bust": "108",
+      "Waist": "60",
+      "Hip": "92",
+      "Length": "114",
+      "Shoulder": "41",
+      "Sleeve": "37"
+    }
+  },
+  "sheet_001.jpg": {
+    "garment": "skirt",
+    "measurements": {
+      "Waist": "89",
+      "Hip": "102",
+      "Length": "120"
+    }
+  },
+  "sheet_002.jpg": {
+    "garment": "top",
+    "measurements": {
+      "Bust": "105",
+      "Waist": "66",
+      "Hip": "93",
+      "Length": "55",
+      "Shoulder": "36",
+      "Sleeve": "45"
+    }
+  },
+  "sheet_003.jpg": {
+    "garment": "tunic",
+    "measurements": {
+      "Bust": "104.5",
+      "Waist": "91",
+      "Hip": "87.5",
+      "Length": "69.5",
+      "Shoulder": "41"
+    }
+  },
+  "sheet_004.jpg": {
+    "garment": "dress",
+    "measurements": {
+      "Bust": "85",
+      "Waist": "92.5",
+      "Hip": "112",
+      "Length": "122",
+      "Shoulder": "36",
+      "Sleeve": "30"
+    }
+  },
+  "sheet_005.jpg": {
+    "garment": "skirt",
+    "measurements": {
+      "Waist": "76",
+      "Hip": "117.5",
+      "Length": "52"
+    }
+  },
+  "sheet_006.jpg": {
+    "garment": "top",
+    "measurements": {
+      "Bust": "86",
+      "Waist": "74",
+      "Hip": "95.5",
+      "Length": "125.5",
+      "Shoulder": "45",
+      "Sleeve": "54"
+    }
+  },
+  "sheet_007.jpg": {
+    "garment": "tunic",
+    "measurements": {
+      "Bust": "97",
+      "Waist": "72",
+      "Hip": "93",
+      "Length": "114.5",
+      "Shoulder": "46.5"
+    }
+  },
+  "sheet_008.jpg": {
+    "garment": "dress",
+    "measurements": {
+      "Bust": "112",
+      "Waist": "64",
+      "Hip": "114",
+      "Length": "52",
+      "Shoulder": "35.5",
+      "Sleeve": "40.5"
+    }
+  },
+  "sheet_009.jpg": {
+    "garment": "skirt",
+    "measurements": {
+      "Waist": "63",
+      "Hip": "96",
+      "Length": "98"
+    }
+  },
+  "sheet_010.jpg": {
+    "garment": "top",
+    "measurements": {
+      "Bust": "100",
+      "Waist": "79",
+      "Hip": "86",
+      "Length": "85.5",
+      "Shoulder": "43",
+      "Sleeve": "23.5"
+    }
+  },
+  "sheet_011.jpg": {
+    "garment": "tunic",
+    "measurements": {
+      "Bust": "81",
+      "Waist": "61",
+      "Hip": "94",
+      "Length": "52.5",
+      "Shoulder": "34"
+    }
+  },
+  "sheet_012.jpg": {
+    "garment": "dress",
+    "measurements": {
+      "Bust": "93",
+      "Waist": "81",
+      "Hip": "95",
+      "Length": "80",
+      "Shoulder": "43",
+      "Sleeve": "33"
+    }
+  },
+  "sheet_013.jpg": {
+    "garment": "skirt",
+    "measurements": {
+      "Waist": "68",
+      "Hip": "109",
+      "Length": "58"
+    }
+  },
+  "sheet_014.jpg": {
+    "garment": "top",
+    "measurements": {
+      "Bust": "87",
+      "Waist": "91",
+      "Hip": "92",
+      "Length": "111.5",
+      "Shoulder": "45",
+      "Sleeve": "46"
+    }
+  },
+  "sheet_015.jpg": {
+    "garment": "tunic",
+    "measurements": {
+      "Bust": "107",
+      "Waist": "75",
+      "Hip": "93.5",
+      "Length": "90",
+      "Shoulder": "38.5"
+    }
+  },
+  "sheet_016.jpg": {
+    "garment": "dress",
+    "measurements": {
+      "Bust": "108",
+      "Waist": "80",
+      "Hip": "84",
+      "Length": "126",
+      "Shoulder": "43.5",
+      "Sleeve": "51"
+    }
+  },
+  "sheet_017.jpg": {
+    "garment": "skirt",
+    "measurements": {
+      "Waist": "70",
+      "Hip": "108",
+      "Length": "115.5"
+    }
+  },
+  "sheet_018.jpg": {
+    "garment": "top",
+    "measurements": {
+      "Bust": "91",
+      "Waist": "90",
+      "Hip": "96",
+      "Length": "112",
+      "Shoulder": "38",
+      "Sleeve": "46"
+    }
+  },
+  "sheet_019.jpg": {
+    "garment": "tunic",
+    "measurements": {
+      "Bust": "112.5",
+      "Waist": "93",
+      "Hip": "101",
+      "Length": "65.5",
+      "Shoulder": "36.5"
+    }
+  },
+  "sheet_020.jpg": {
+    "garment": "dress",
+    "measurements": {
+      "Bust": "103",
+      "Waist": "72",
+      "Hip": "118",
+      "Length": "82",
+      "Shoulder": "41",
+      "Sleeve": "44"
+    }
+  },
+  "sheet_021.jpg": {
+    "garment": "skirt",
+    "measurements": {
+      "Waist": "82",
+      "Hip": "118",
+      "Length": "127"
+    }
+  },
+  "sheet_022.jpg": {
+    "garment": "top",
+    "measurements": {
+      "Bust": "81",
+      "Waist": "93",
+      "Hip": "105.5",
+      "Length": "69",
+      "Shoulder": "43.5",
+      "Sleeve": "53"
+    }
+  },
+  "sheet_023.jpg": {
+    "garment": "tunic",
+    "measurements": {
+      "Bust": "105",
+      "Waist": "80",
+      "Hip": "96",
+      "Length": "97",
+      "Shoulder": "39.5"
+    }
+  },
+  "sheet_024.jpg": {
+    "garment": "dress",
+    "measurements": {
+      "Bust": "103",
+      "Waist": "59.5",
+      "Hip": "96.5",
+      "Length": "81",
+      "Shoulder": "46",
+      "Sleeve": "25"
+    }
+  },
+  "sheet_025.jpg": {
+    "garment": "skirt",
+    "measurements": {
+      "Waist": "65.5",
+      "Hip": "118",
+      "Length": "73.5"
+    }
+  },
+  "sheet_026.jpg": {
+    "garment": "top",
+    "measurements": {
+      "Bust": "100",
+      "Waist": "95",
+      "Hip": "106",
+      "Length": "71",
+      "Shoulder": "37",
+      "Sleeve": "18.5"
+    }
+  },
+  "sheet_027.jpg": {
+    "garment": "tunic",
+    "measurements": {
+      "Bust": "88.5",
+      "Waist": "91",
+      "Hip": "89.5",
+      "Length": "129",
+      "Shoulder": "41"
+    }
+  },
+  "sheet_028.jpg": {
+    "garment": "dress",
+    "measurements": {
+      "Bust": "101.5",
+      "Waist": "71",
+      "Hip": "98",
+      "Length": "54.5",
+      "Shoulder": "39",
+      "Sleeve": "21"
+    }
+  },
+  "sheet_029.jpg": {
+    "garment": "skirt",
+    "measurements": {
+      "Waist": "75",
+      "Hip": "89",
+      "Length": "111"
+    }
+  },
+  "sheet_030.jpg": {
+    "garment": "top",
+    "measurements": {
+      "Bust": "106",
+      "Waist": "68.5",
+      "Hip": "90",
+      "Length": "77",
+      "Shoulder": "39",
+      "Sleeve": "39"
+    }
+  },
+  "sheet_031.jpg": {
+    "garment": "tunic",
+    "measurements": {
+      "Bust": "96",
+      "Waist": "94",
+      "Hip": "112",
+      "Length": "110",
+      "Shoulder": "45"
+    }
+  },
+  "sheet_032.jpg": {
+    "garment": "dress",
+    "measurements": {
+      "Bust": "81",
+      "Waist": "78",
+      "Hip": "86",
+      "Length": "121",
+      "Shoulder": "40",
+      "Sleeve": "27"
+    }
+  },
+  "sheet_033.jpg": {
+    "garment": "skirt",
+    "measurements": {
+      "Waist": "59.5",
+      "Hip": "97",
+      "Length": "74"
+    }
+  },
+  "sheet_034.jpg": {
+    "garment": "top",
+    "measurements": {
+      "Bust": "104",
+      "Waist": "65",
+      "Hip": "104",
+      "Length": "91",
+      "Shoulder": "45",
+      "Sleeve": "36"
+    }
+  },
+  "sheet_035.jpg": {
+    "garment": "tunic",
+    "measurements": {
+      "Bust": "88",
+      "Waist": "65",
+      "Hip": "118",
+      "Length": "120.5",
+      "Shoulder": "38.5"
+    }
+  },
+  "sheet_036.jpg": {
+    "garment": "dress",
+    "measurements": {
+      "Bust": "89",
+      "Waist": "74",
+      "Hip": "86",
+      "Length": "57",
+      "Shoulder": "40",
+      "Sleeve": "41.5"
+    }
+  },
+  "sheet_037.jpg": {
+    "garment": "skirt",
+    "measurements": {
+      "Waist": "89",
+      "Hip": "87",
+      "Length": "123"
+    }
+  },
+  "sheet_038.jpg": {
+    "garment": "top",
+    "measurements": {
+      "Bust": "107",
+      "Waist": "70",
+      "Hip": "98",
+      "Length": "120",
+      "Shoulder": "44",
+      "Sleeve": "47"
+    }
+  },
+  "sheet_039.jpg": {
+    "garment": "tunic",
+    "measurements": {
+      "Bust": "110",
+      "Waist": "91",
+      "Hip": "104",
+      "Length": "79",
+      "Shoulder": "42"
+    }
+  },
+  "sheet_040.jpg": {
+    "garment": "dress",
+    "measurements": {
+      "Bust": "81",
+      "Waist": "87.5",
+      "Hip": "105",
+      "Length": "112",
+      "Shoulder": "43",
+      "Sleeve": "42"
+    }
+  },
+  "sheet_041.jpg": {
+    "garment": "skirt",
+    "measurements": {
+      "Waist": "66",
+      "Hip": "85",
+      "Length": "53"
+    }
+  },
+  "sheet_042.jpg": {
+    "garment": "top",
+    "measurements": {
+      "Bust": "91.5",
+      "Waist": "64",
+      "Hip": "107",
+      "Length": "113",
+      "Shoulder": "46",
+      "Sleeve": "38"
+    }
+  },
+  "sheet_043.jpg": {
+    "garment": "tunic",
+    "measurements": {
+      "Bust": "78",
+      "Waist": "64.5",
+      "Hip": "103",
+      "Length": "119",
+      "Shoulder": "42"
+    }
+  },
+  "sheet_044.jpg": {
+    "garment": "dress",
+    "measurements": {
+      "Bust": "110",
+      "Waist": "73",
+      "Hip": "101",
+      "Length": "84",
+      "Shoulder": "44.5",
+      "Sleeve": "42.5"
+    }
+  },
+  "sheet_045.jpg": {
+    "garment": "skirt",
+    "measurements": {
+      "Waist": "94",
+      "Hip": "105.5",
+      "Length": "120"
+    }
+  },
+  "sheet_046.jpg": {
+    "garment": "top",
+    "measurements": {
+      "Bust": "81",
+      "Waist": "83",
+      "Hip": "120",
+      "Length": "79",
+      "Shoulder": "40",
+      "Sleeve": "24.5"
+    }
+  },
+  "sheet_047.jpg": {
+    "garment": "tunic",
+    "measurements": {
+      "Bust": "84.5",
+      "Waist": "66",
+      "Hip": "108",
+      "Length": "88",
+      "Shoulder": "34"
+    }
+  },
+  "sheet_048.jpg": {
+    "garment": "dress",
+    "measurements": {
+      "Bust": "91",
+      "Waist": "79",
+      "Hip": "111",
+      "Length": "54",
+      "Shoulder": "36",
+      "Sleeve": "61"
+    }
+  },
+  "sheet_049.jpg": {
+    "garment": "skirt",
+    "measurements": {
+      "Waist": "95",
+      "Hip": "93.5",
+      "Length": "116"
+    }
+  },
+  "sheet_050.jpg": {
+    "garment": "top",
+    "measurements": {
+      "Bust": "111.5",
+      "Waist": "73",
+      "Hip": "95",
+      "Length": "82",
+      "Shoulder": "40",
+      "Sleeve": "40"
+    }
+  },
+  "sheet_051.jpg": {
+    "garment": "tunic",
+    "measurements": {
+      "Bust": "110",
+      "Waist": "89",
+      "Hip": "97",
+      "Length": "69",
+      "Shoulder": "36"
+    }
+  },
+  "sheet_052.jpg": {
+    "garment": "dress",
+    "measurements": {
+      "Bust": "93",
+      "Waist": "93.5",
+      "Hip": "97",
+      "Length": "73",
+      "Shoulder": "41",
+      "Sleeve": "61"
+    }
+  },
+  "sheet_053.jpg": {
+    "garment": "skirt",
+    "measurements": {
+      "Waist": "69",
+      "Hip": "100",
+      "Length": "51"
+    }
+  },
+  "sheet_054.jpg": {
+    "garment": "top",
+    "measurements": {
+      "Bust": "108.5",
+      "Waist": "94",
+      "Hip": "107",
+      "Length": "57.5",
+      "Shoulder": "44",
+      "Sleeve": "62.5"
+    }
+  },
+  "sheet_055.jpg": {
+    "garment": "tunic",
+    "measurements": {
+      "Bust": "95",
+      "Waist": "95.5",
+      "Hip": "94",
+      "Length": "65",
+      "Shoulder": "39.5"
+    }
+  },
+  "sheet_056.jpg": {
+    "garment": "dress",
+    "measurements": {
+      "Bust": "78",
+      "Waist": "62",
+      "Hip": "93",
+      "Length": "95",
+      "Shoulder": "46",
+      "Sleeve": "52"
+    }
+  },
+  "sheet_057.jpg": {
+    "garment": "skirt",
+    "measurements": {
+      "Waist": "85",
+      "Hip": "98",
+      "Length": "105"
+    }
+  },
+  "sheet_058.jpg": {
+    "garment": "top",
+    "measurements": {
+      "Bust": "84",
+      "Waist": "93.5",
+      "Hip": "89",
+      "Length": "129",
+      "Shoulder": "39",
+      "Sleeve": "22.5"
+    }
+  },
+  "sheet_059.jpg": {
+    "garment": "tunic",
+    "measurements": {
+      "Bust": "82",
+      "Waist": "82",
+      "Hip": "104",
+      "Length": "96.5",
+      "Shoulder": "38.5"
+    }
+  }
+}
