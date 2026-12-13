@@ -1,0 +1,36 @@
+{
+  "pages": 20,
+  "gt_regions": 193,
+  "region_detection_recall@IoU0.5": 0.798,
+  "region_detection_precision@IoU0.5": 0.397,
+  "classification_accuracy_of_detected": 0.994,
+  "confusion_true_rows_text_figure": [
+    [
+      145,
+      1
+    ],
+    [
+      0,
+      8
+    ]
+  ],
+  "detection_recall_per_category": {
+    "text": "117/137",
+    "title": "29/34",
+    "list": "0/7",
+    "table": "2/6",
+    "figure": "6/9"
+  },
+  "pixel_level": {
+    "text": {
+      "precision": 0.954,
+      "recall": 0.882,
+      "f1": 0.917
+    },
+    "figure": {
+      "precision": 0.731,
+      "recall": 0.667,
+      "f1": 0.698
+    }
+  }
+}
