@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sketch2Pattern – from paper sketch to pattern piece</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --mat:#1F4D43; --mat-line:#2B6356; --mat-deep:#173B33;
+  --paper:#FAFAF5; --paper-2:#F0EFE6; --ink:#1B1F1D; --muted:#5E6762;
+  --tape:#F4C542; --tape-deep:#D9A92A; --chalk:#C8432F; --ok:#2E7D5B; --line:#DAD8CC;
+  --head:'Familjen Grotesk', 'Segoe UI', Arial, sans-serif;
+  --body:'Work Sans', 'Segoe UI', Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper-2);color:var(--ink);font:16px/1.55 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tape);outline-offset:2px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 28px}
+
+/* header + hero on the cutting mat */
+.mat{background-color:var(--mat);color:var(--paper);
+  background-image:linear-gradient(var(--mat-line) 1px,transparent 1px),linear-gradient(90deg,var(--mat-line) 1px,transparent 1px),
+  linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.brand{font:700 22px var(--head);letter-spacing:-.01em;display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand svg{width:30px;height:30px}
+.nav-link{font-weight:500;color:var(--paper);text-decoration:none;border-bottom:2px solid var(--tape);padding-bottom:2px}
+.hero{padding:28px 0 40px;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:end}
+.hero h1{font:700 clamp(36px,4.6vw,58px)/1.02 var(--head);letter-spacing:-.025em;margin:0 0 16px;max-width:16ch}
+.hero p{font-size:19px;max-width:46ch;margin:0;color:#DCE7E2}
+.hero-note{font-size:14px;color:#BFD3CB;border-left:3px solid var(--tape);padding-left:14px;max-width:34ch}
+
+/* tape measure strip */
+.tape{height:34px;background:var(--tape);position:relative;overflow:hidden;
+  background-image:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 10px),repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 50px);
+  background-size:100% 9px,100% 16px;background-repeat:repeat-x;background-position:0 0,0 0}
+
+/* stepper */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:40px 0 28px;list-style:none;padding:0;counter-reset:s}
+.steps li{padding:14px 16px 14px 0;border-top:3px solid var(--line);color:var(--muted);font-weight:500;counter-increment:s}
+.steps li::before{content:counter(s);font:700 15px var(--head);margin-right:10px;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid currentColor}
+.steps li.on{border-color:var(--mat);color:var(--ink)}
+.steps li.done{border-color:var(--ok);color:var(--ok)}
+
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:32px;margin-bottom:28px}
+.panel h2{font:700 30px/1.15 var(--head);letter-spacing:-.015em;margin:0 0 6px}
+.panel .lead{color:var(--muted);margin:0 0 24px;max-width:70ch}
+[hidden]{display:none!important}
+
+/* step 1 */
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.source{border:2px dashed #B9B6A6;border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:14px;min-height:300px}
+.source h3{font:600 20px var(--head);margin:0}
+.source p{margin:0;color:var(--muted);font-size:15px}
+.drop.drag{border-color:var(--mat);background:#EEF4F1}
+video{width:100%;border-radius:4px;background:#000;aspect-ratio:4/3;object-fit:cover}
+.btn{font:600 16px var(--body);border:0;border-radius:4px;padding:12px 20px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn-main{background:var(--tape);color:var(--ink)}
+.btn-main:hover{background:var(--tape-deep)}
+.btn-line{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--paper)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.examples{margin-top:26px}
+.examples h3{font:600 17px var(--head);margin:0 0 10px}
+.thumbs{display:flex;gap:14px;flex-wrap:wrap}
+.thumbs button{border:2px solid var(--line);border-radius:4px;padding:0;background:none;cursor:pointer;width:92px;height:122px;overflow:hidden}
+.thumbs button:hover{border-color:var(--mat)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.error{background:#FBE9E6;border-left:4px solid var(--chalk);padding:14px 16px;margin-top:20px;color:#7A2618}
+
+/* step 2 */
+.progress{list-style:none;padding:0;margin:0;display:grid;gap:14px;max-width:560px}
+.progress li{display:flex;gap:14px;align-items:center;font-size:18px;color:var(--muted)}
+.progress .mark{width:28px;height:28px;border-radius:50%;border:2px solid #B9B6A6;display:grid;place-items:center;flex:none;font-size:15px}
+.progress li.run{color:var(--ink)}
+.progress li.run .mark{border-color:var(--mat);border-top-color:transparent;animation:spin .8s linear infinite}
+.progress li.ok{color:var(--ink)}
+.progress li.ok .mark{background:var(--ok);border-color:var(--ok);color:#fff}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* step 3 */
+.check{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.toggle{display:inline-flex;border:2px solid var(--ink);border-radius:4px;overflow:hidden;margin-bottom:12px}
+.toggle button{font:600 14px var(--body);border:0;background:none;padding:8px 14px;cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.sheet img{width:100%;border-radius:4px;border:1px solid var(--line);display:block}
+.facts{display:flex;gap:22px;margin-top:12px;font-size:14px;color:var(--muted)}
+.facts b{color:var(--ink)}
+table.m{width:100%;border-collapse:collapse}
+table.m th{font:600 13px var(--body);color:var(--muted);text-align:left;padding:0 8px 8px;border-bottom:2px solid var(--ink)}
+table.m td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.m tr.flag td{background:#FBEEEB}
+.name{font-weight:600}
+.cm{width:96px;font:600 18px var(--body);padding:6px 8px;border:2px solid var(--line);border-radius:4px;background:#fff}
+.cm:focus{border-color:var(--mat)}
+tr.flag .cm{border-color:var(--chalk)}
+.conf{width:90px;height:8px;background:var(--paper-2);border-radius:4px;overflow:hidden}
+.conf i{display:block;height:100%;background:var(--ok)}
+tr.flag .conf i{background:var(--chalk)}
+.status{font-size:14px}
+tr.flag .status{color:var(--chalk);font-weight:600}
+.digits{display:flex;gap:4px;margin-top:6px}
+.digits img{width:30px;height:30px;image-rendering:pixelated;border:1px solid var(--line);border-radius:2px;background:#fff}
+.why{font-size:13px;color:var(--muted);margin-top:16px}
+
+/* step 4: the pattern on the mat */
+.stage{background-color:var(--mat);color:var(--paper);border-radius:6px;padding:28px;margin-bottom:28px;display:grid;grid-template-columns:1fr 300px;gap:28px;
+  background-image:linear-gradient(var(--mat-line) 1px,transparent 1px),linear-gradient(90deg,var(--mat-line) 1px,transparent 1px);background-size:50px 50px}
+.stage h2{color:var(--paper)}
+.stage .lead{color:#CFE0D9}
+.paper{background:var(--paper);border-radius:2px;box-shadow:0 18px 40px rgba(10,30,25,.35);padding:18px 18px 18px 46px;position:relative;
+  background-image:radial-gradient(#C9C6B6 1.2px,transparent 1.3px);background-size:24px 24px;min-height:520px;display:grid;place-items:center}
+.paper .ruler{position:absolute;left:0;top:0;bottom:0;width:30px;background:var(--tape);
+  background-image:repeating-linear-gradient(0deg,var(--ink) 0 1px,transparent 1px 8px),repeating-linear-gradient(0deg,var(--ink) 0 2px,transparent 2px 40px);
+  background-size:9px 100%,16px 100%;background-repeat:repeat-y}
+.paper svg{display:block;width:100%;height:600px}
+#svgBox{width:100%}
+.spec{display:flex;flex-direction:column;gap:18px}
+.spec dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:10px 14px;font-size:16px}
+.spec dt{color:#CFE0D9}
+.spec dd{margin:0;font:700 20px var(--head);text-align:right}
+.spec .btn-line{color:var(--paper);border-color:var(--paper)}
+.spec .btn-line:hover{background:var(--paper);color:var(--ink)}
+.soon{font-size:14px;color:#CFE0D9;border-top:1px solid var(--mat-line);padding-top:14px}
+.updated{animation:flash 1s ease-out}
+@keyframes flash{from{box-shadow:0 0 0 6px var(--tape)}to{box-shadow:0 18px 40px rgba(10,30,25,.35)}}
+
+footer{padding:34px 0 50px;color:var(--muted);font-size:14px}
+@media (max-width:860px){
+  .hero,.inputs,.check,.stage{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="mat">
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/" aria-label="Sketch2Pattern home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="9" cy="24" r="5" fill="none" stroke="#F4C542" stroke-width="2.5"/><circle cx="23" cy="24" r="5" fill="none" stroke="#F4C542" stroke-width="2.5"/><path d="M12 20 L25 3 M20 20 L7 3" stroke="#FAFAF5" stroke-width="2.5" stroke-linecap="round"/></svg>
+        Sketch2Pattern
+      </a>
+      <a class="nav-link" href="/template/design_sheet_template.pdf" download>Download the design sheet</a>
+    </header>
+    <section class="hero">
+      <div>
+        <h1>From paper sketch to pattern piece.</h1>
+        <p>Photograph your filled-in design sheet. We read your drawing and your handwritten measurements, then draft the pattern piece in real centimetres.</p>
+      </div>
+      <p class="hero-note">Prototype for our AI Sewing-Pattern Generator capstone. Computer vision: layout analysis and handwritten digit recognition.</p>
+    </section>
+  </div>
+  <div class="tape" aria-hidden="true"></div>
+</div>
+
+<main class="wrap">
+  <ol class="steps" aria-label="Progress">
+    <li id="st1" class="on">Add a photo</li>
+    <li id="st2">Reading the sheet</li>
+    <li id="st3">Check measurements</li>
+    <li id="st4">Pattern piece</li>
+  </ol>
+
+  <!-- 1. photo -->
+  <section class="panel" id="p1" aria-labelledby="h1">
+    <h2 id="h1">Add a photo of your design sheet</h2>
+    <p class="lead">Keep all four black corner squares in the picture. The sheet can be tilted; we straighten it.</p>
+    <div class="inputs">
+      <div class="source">
+        <h3>Use the camera</h3>
+        <p>Hold the sheet flat in good light.</p>
+        <video id="video" playsinline muted hidden></video>
+        <div class="row">
+          <button class="btn btn-main" id="camOn">Turn on camera</button>
+          <button class="btn btn-main" id="snap" hidden>Take photo</button>
+          <button class="btn btn-line" id="camOff" hidden>Turn off</button>
+        </div>
+      </div>
+      <label class="source drop" id="drop" for="file">
+        <h3>Upload a photo</h3>
+        <p>Drag a JPG or PNG here, or choose a file.</p>
+        <span class="btn btn-line" style="align-self:flex-start">Choose a file</span>
+        <input type="file" id="file" accept="image/*" hidden>
+      </label>
+    </div>
+    <div class="examples" id="examples" hidden>
+      <h3>Or try a sample sheet</h3>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+    <div class="error" id="err" role="alert" hidden></div>
+  </section>
+
+  <!-- 2. reading -->
+  <section class="panel" id="p2" aria-labelledby="h2" hidden>
+    <h2 id="h2">Reading your sheet</h2>
+    <p class="lead">Each step below runs on the photo you just added.</p>
+    <ol class="progress" id="prog">
+      <li><span class="mark" aria-hidden="true"></span>Finding the page and straightening it</li>
+      <li><span class="mark" aria-hidden="true"></span>Locating the drawing and the measurement boxes</li>
+      <li><span class="mark" aria-hidden="true"></span>Reading the handwritten numbers</li>
+      <li><span class="mark" aria-hidden="true"></span>Drafting the pattern piece</li>
+    </ol>
+  </section>
+
+  <!-- 3. check -->
+  <section class="panel" id="p3" aria-labelledby="h3" hidden>
+    <h2 id="h3">Check your measurements</h2>
+    <p class="lead" id="checkLead">Red rows need a second look. Fix any value, then update the pattern.</p>
+    <div class="check">
+      <div class="sheet">
+        <div class="toggle" role="group" aria-label="Image view">
+          <button id="vAfter" aria-pressed="true">What we found</button>
+          <button id="vBefore" aria-pressed="false">Your photo</button>
+        </div>
+        <img id="sheetImg" alt="">
+        <div class="facts" id="facts"></div>
+      </div>
+      <div>
+        <table class="m">
+          <thead><tr><th scope="col">Measurement</th><th scope="col">cm</th><th scope="col">Confidence</th><th scope="col">Status</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p class="why">The small squares show each digit as our network saw it: 28 × 28 pixels, prepared like the MNIST dataset.</p>
+        <div class="row" style="margin-top:18px">
+          <button class="btn btn-main" id="update">Update pattern</button>
+          <button class="btn btn-line" id="again">Read another sheet</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. pattern -->
+  <section class="stage" id="p4" aria-labelledby="h4" hidden>
+    <div class="paper" id="paper"><div class="ruler" aria-hidden="true"></div><div id="svgBox"></div></div>
+    <div class="spec">
+      <div>
+        <h2 id="h4">Front pattern piece</h2>
+        <p class="lead">Half the garment, placed on the fold, with seam allowance.</p>
+      </div>
+      <dl id="spec"></dl>
+      <label style="font-size:15px">Seam allowance (cm)
+        <input class="cm" id="seam" type="number" min="0" max="5" step="0.5" value="1" style="display:block;margin-top:6px;width:110px">
+      </label>
+      <div class="row">
+        <button class="btn btn-main" id="dlSvg">Download pattern (SVG)</button>
+        <button class="btn btn-line" id="dlJson">Download data (JSON)</button>
+      </div>
+      <p class="soon">Darts, ease and size grading come next, in the full capstone pattern generator.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">Computer Vision final project · Idea 1: document layout analysis (OpenCV) · Idea 2: handwritten digit recognition (CNN on MNIST)</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+let result = null, stream = null, latest = null;
+
+function setStep(n){
+  for (let i = 1; i <= 4; i++){
+    $('st'+i).className = i < n ? 'done' : (i === n ? 'on' : '');
+  }
+}
+function showError(msg){ const e = $('err'); e.textContent = msg; e.hidden = false; }
+
+// ---------- inputs
+fetch('/api/examples').then(r => r.json()).then(list => {
+  if (!list.length) return;
+  $('examples').hidden = false;
+  list.forEach((src, i) => {
+    const b = document.createElement('button');
+    b.innerHTML = `<img src="${src}" alt="Sample design sheet ${i+1}">`;
+    b.onclick = async () => send(await (await fetch(src)).blob());
+    $('thumbs').appendChild(b);
+  });
+});
+
+$('file').onchange = e => { if (e.target.files[0]) send(e.target.files[0]); };
+const drop = $('drop');
+['dragenter','dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('drag'); }));
+['dragleave','drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('drag'); }));
+drop.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) send(f); });
+
+$('camOn').onclick = async () => {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'environment', width: {ideal: 1920}, height: {ideal: 1440}}});
+    $('video').srcObject = stream; $('video').hidden = false; await $('video').play();
+    $('camOn').hidden = true; $('snap').hidden = false; $('camOff').hidden = false;
+  } catch (e) { showError('The camera could not start. Allow camera access in the browser, or upload a photo instead.'); }
+};
+function camStop(){
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  stream = null; $('video').hidden = true; $('camOn').hidden = false; $('snap').hidden = true; $('camOff').hidden = true;
+}
+$('camOff').onclick = camStop;
+$('snap').onclick = () => {
+  const v = $('video'), c = document.createElement('canvas');
+  c.width = v.videoWidth; c.height = v.videoHeight; c.getContext('2d').drawImage(v, 0, 0);
+  c.toBlob(b => { camStop(); send(b); }, 'image/jpeg', 0.92);
+};
+
+// ---------- reading
+async function send(blob){
+  $('err').hidden = true;
+  $('p1').hidden = true; $('p3').hidden = true; $('p4').hidden = true; $('p2').hidden = false;
+  $('p2').scrollIntoView({behavior: 'smooth', block: 'start'});
+  setStep(2);
+  const items = [...$('prog').children];
+  items.forEach(li => li.className = '');
+  let k = 0; items[0].className = 'run';
+  const timer = setInterval(() => {            // move the spinner while the server works
+    if (k < items.length - 1){ items[k].className = 'ok'; items[k].querySelector('.mark').textContent = '✓'; k++; items[k].className = 'run'; }
+  }, 450);
+  const fd = new FormData(); fd.append('file', blob, 'sheet.jpg');
+  try {
+    const r = await fetch('/api/read', {method: 'POST', body: fd});
+    const data = await r.json();
+    clearInterval(timer);
+    if (!r.ok) throw new Error(data.detail || 'The sheet could not be read.');
+    items.forEach(li => { li.className = 'ok'; li.querySelector('.mark').textContent = '✓'; });
+    result = data;
+    setTimeout(render, 350);
+  } catch (e) {
+    clearInterval(timer);
+    items.forEach(li => { li.className = ''; li.querySelector('.mark').textContent = ''; });
+    $('p2').hidden = true; $('p1').hidden = false; setStep(1);
+    showError(e.message + ' Check that all four corner squares are visible, then try again.');
+  }
+}
+
+// ---------- results
+function render(){
+  $('p2').hidden = true; $('p3').hidden = false; setStep(3);
+  $('p3').scrollIntoView({behavior: 'smooth', block: 'start'});
+  view(true);
+  $('facts').innerHTML = `<span>Page found using <b>${result.page_found_by === 'markers' ? 'the 4 corner squares' : 'the paper edge'}</b></span><span>Measurement boxes <b>${result.boxes_found}/6</b></span>`;
+  const flagged = result.readings.filter(r => r.status === 'please check').length;
+  $('checkLead').textContent = flagged
+    ? `${flagged} value${flagged > 1 ? 's need' : ' needs'} a second look (red). Fix it if needed, then update the pattern.`
+    : 'Every value was read with high confidence. Change any value if needed, then update the pattern.';
+  $('rows').innerHTML = result.readings.map(r => {
+    const flag = r.status === 'please check';
+    const status = r.status === 'empty' ? 'Empty' : flag ? 'Please check' + (r.reason ? ': ' + r.reason : '') : 'Read';
+    const pct = Math.round((r.confidence || 0) * 100);
+    const digits = r.digits.map(d => `<img src="${d}" alt="">`).join('');
+    return `<tr class="${flag ? 'flag' : ''}">
+      <td class="name">${r.name}${digits ? `<div class="digits" aria-label="Digits the network saw">${digits}</div>` : ''}</td>
+      <td><input class="cm" type="number" step="0.5" min="0" data-name="${r.name}" value="${r.value ?? ''}" aria-label="${r.name} in centimetres"></td>
+      <td>${r.status === 'empty' ? '' : `<div class="conf" title="${pct}%"><i style="width:${pct}%"></i></div><small>${pct}%</small>`}</td>
+      <td class="status">${status}</td></tr>`;
+  }).join('');
+  if (result.garment){ showPattern(result.garment, false); } else { $('p4').hidden = true; }
+}
+function view(after){
+  $('sheetImg').src = after ? result.analysed : result.photo;
+  $('sheetImg').alt = after ? 'The straightened sheet: garment outline in red, measurement boxes in green, printed text in blue' : 'Your original photo';
+  $('vAfter').setAttribute('aria-pressed', after); $('vBefore').setAttribute('aria-pressed', !after);
+}
+$('vAfter').onclick = () => view(true);
+$('vBefore').onclick = () => view(false);
+$('again').onclick = () => { $('p3').hidden = true; $('p4').hidden = true; $('p1').hidden = false; setStep(1); window.scrollTo({top: 0}); };
+
+function showPattern(p, flash){
+  latest = p;
+  $('p4').hidden = false;
+  $('svgBox').innerHTML = p.svg.replace(/width="[^"]*" height="[^"]*"/, '');
+  const sym = result.garment.symmetry;
+  $('spec').innerHTML = p.scaled
+    ? `<dt>Garment width</dt><dd>${p.width_cm} cm</dd><dt>Garment length</dt><dd>${p.height_cm} cm</dd>
+       <dt>Symmetry</dt><dd>${Math.round(sym * 100)}%</dd><dt>Cut on fold</dt><dd>${result.garment.cut_on_fold ? 'Yes' : 'No'}</dd>
+       <dt>Scale</dt><dd>${p.mm_per_px} mm/px</dd>`
+    : `<dt>Length</dt><dd>missing</dd><dt>Symmetry</dt><dd>${Math.round(sym * 100)}%</dd>`;
+  if (flash){ $('paper').classList.remove('updated'); void $('paper').offsetWidth; $('paper').classList.add('updated'); }
+}
+$('update').onclick = async () => {
+  const m = {};
+  document.querySelectorAll('#rows .cm').forEach(i => m[i.dataset.name] = i.value === '' ? null : Number(i.value));
+  const r = await fetch('/api/pattern', {method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({id: result.id, measurements: m, seam_cm: Number($('seam').value) || 0})});
+  const data = await r.json();
+  if (!r.ok){ showError(data.detail); return; }
+  showPattern(data, true);
+  setStep(4);
+  $('p4').scrollIntoView({behavior: 'smooth'});
+};
+$('seam').onchange = () => $('update').click();
+
+function download(name, text, type){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+$('dlSvg').onclick = () => latest && download('front-piece.svg', latest.svg, 'image/svg+xml');
+$('dlJson').onclick = () => latest && download('pattern-data.json', latest.json, 'application/json');
+</script>
+</body>
+</html>
